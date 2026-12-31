@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-geo-local',
   templateUrl: './geo-local.component.html',
   styleUrls: ['./geo-local.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class GeoLocalComponent implements OnInit {
   latitude: number = 0;
@@ -44,7 +46,7 @@ export class GeoLocalComponent implements OnInit {
         },
         (error) => {
           console.error('Error al obtener la geolocalización:', error);
-        }
+        },
       );
     } else {
       console.error('La geolocalización no está disponible en este navegador.');
